@@ -26,7 +26,7 @@ h2{font-size:clamp(2rem,4.6vw,3.6rem)}
 .btn-line{border:1.5px solid var(--ink)}.btn-line:hover{background:var(--ink);color:#fff}
 .btn svg{width:16px;height:16px;transition:.35s var(--ease)}.btn:hover svg{transform:translateX(5px)}
 
-nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.4s var(--ease)}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.4s var(--ease);background:rgba(255,255,255,.82);backdrop-filter:blur(12px)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;transition:.4s var(--ease)}
 nav.stuck{background:rgba(255,255,255,.93);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
 nav.stuck .wrap{height:64px}
@@ -42,8 +42,14 @@ nav.stuck .wrap{height:64px}
 .burger i{position:absolute;left:0;right:0;height:2px;background:var(--ink)}
 .burger i:nth-child(1){top:0}.burger i:nth-child(2){top:9px}.burger i:nth-child(3){top:18px}
 
+
+/* wave backgrounds */
+.wv{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero .wrap,.band .wrap,.b2b .wrap{position:relative;z-index:2}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#fff 0,rgba(255,255,255,.96) 34%,rgba(255,255,255,.55) 52%,rgba(255,255,255,0) 72%)}
+.hero .scroll{z-index:3}
 /* hero */
-.hero{min-height:100svh;display:grid;align-items:center;padding:116px 0 70px;position:relative;overflow:hidden;background:linear-gradient(100deg,#fff 0,#fff 42%,#fbe9ec 100%)}
+.hero{min-height:100svh;display:grid;align-items:center;padding:116px 0 70px;position:relative;overflow:hidden;background:#fff}
 .hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:3rem;align-items:center}
 .hero h1{font-size:clamp(2.8rem,7.2vw,6.2rem);margin:1.4rem 0 1.5rem}
 .hero h1 em{font-style:normal;color:var(--red)}
@@ -109,7 +115,7 @@ section{padding:clamp(70px,9vw,130px) 0}
 
 /* brand band */
 .band{background:linear-gradient(115deg,#0d0b0a 0,#1b1513 55%,var(--red-d) 100%);color:#fff;position:relative;overflow:hidden;padding:clamp(80px,10vw,140px) 0}
-.band::after{content:"";position:absolute;right:-6%;top:-20%;width:44vw;height:150%;background:var(--red);opacity:.28;transform:skewX(-16deg)}
+
 .band .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
 .band .lockup{width:min(520px,100%)}
 .band .tg{letter-spacing:.5em;font-size:.8rem;text-transform:uppercase;margin-top:1.4rem;color:#d9cfca;font-weight:500}
@@ -140,7 +146,7 @@ section{padding:clamp(70px,9vw,130px) 0}
 .pts p{font-size:.84rem;line-height:1.6;color:var(--mut);font-weight:500}
 
 .b2b{background:var(--red);color:#fff;position:relative;overflow:hidden}
-.b2b::after{content:"";position:absolute;right:-8%;top:-30%;width:50vw;height:160%;background:#fff;opacity:.07;transform:skewX(-14deg)}
+
 .b2b .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1}
 .b2b .eyebrow{color:#fff}
 .b2b .lead{color:#ffd8de}
@@ -176,6 +182,7 @@ footer .bot{display:flex;justify-content:space-between;padding-top:1.6rem;font-s
  .grid{grid-template-columns:1fr 1fr}
  footer .top{grid-template-columns:1fr 1fr}
  .scroll{display:none}
+ .hero::before{background:linear-gradient(180deg,rgba(255,255,255,.93) 0,rgba(255,255,255,.9) 55%,rgba(255,255,255,.35) 100%)}
 }
 @media(max-width:620px){
  .grid{grid-template-columns:1fr}
@@ -198,7 +205,7 @@ footer .bot{display:flex;justify-content:space-between;padding-top:1.6rem;font-s
  </div>
 </div></nav>
 
-<header class="hero" id="top">
+<header class="hero" id="top"><div class="wv" data-c="#c8102e" data-o=".9" data-k="7" data-w="78"></div>
  <div class="wrap">
   <div>
    <div class="eyebrow">New season 2027</div>
@@ -235,7 +242,7 @@ footer .bot{display:flex;justify-content:space-between;padding-top:1.6rem;font-s
  </div>
 </section>
 
-<section class="band" id="brand">
+<section class="band" id="brand"><div class="wv" data-c="#c8102e" data-o=".35" data-k="6" data-w="64"></div>
  <div class="wrap">
   <div class="rv"><img class="lockup" src="assets/lockup-white.svg" alt="SKVYU"><div class="tg">Move further</div></div>
   <div class="rv"><div class="eyebrow">The brand</div><h2 style="margin-bottom:1.4rem">One mark.<br>Every step.</h2><p>The S-stroke and the red slash say speed. They sit on a tongue label, a heel tab, a box and a tag in the same way.</p></div>
@@ -271,7 +278,7 @@ footer .bot{display:flex;justify-content:space-between;padding-top:1.6rem;font-s
  </div>
 </section>
 
-<section class="b2b" id="wholesale">
+<section class="b2b" id="wholesale"><div class="wv" data-c="#ffffff" data-o=".16" data-k="6" data-w="60"></div>
  <div class="wrap">
   <div class="rv">
    <div class="eyebrow">Wholesale &amp; retail partners</div>
@@ -338,6 +345,23 @@ zimg.style.objectPosition=D[0][3];zimg.style.transformOrigin=D[0][3];zimg.style.
 let cur=0,auto=setInterval(()=>{cur=(cur+1)%D.length;show(cur)},4500);
 dl.onclick=e=>{const b=e.target.closest('button');if(!b)return;clearInterval(auto);cur=+b.dataset.i;show(cur)};
 
+
+/* animated wave stripes */
+function wave(el){
+ const W=1440,H=800,n=+el.dataset.k,sw=+el.dataset.w,c=el.dataset.c,o=el.dataset.o;
+ const gap=(H+sw*2)/n,pts=28;
+ const path=(i,ph)=>{const P=[];for(let k=0;k<=pts;k++){const x=-100+(W+200)*k/pts;
+  const y=-sw+gap*(i+.5)+Math.sin(k*.42+ph+i*.9)*gap*.55+Math.sin(k*.17+ph*.6+i*.5)*gap*.45;P.push([x,y])}
+  let d=`M${P[0][0].toFixed(0)} ${P[0][1].toFixed(0)}`;
+  for(let k=0;k<P.length-1;k++){const p0=P[k-1]||P[k],p1=P[k],p2=P[k+1],p3=P[k+2]||p2;
+   d+=`C${(p1[0]+(p2[0]-p0[0])/6).toFixed(0)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(0)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(0)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(0)} ${p2[0].toFixed(0)} ${p2[1].toFixed(0)}`}
+  return d};
+ let g='';
+ for(let i=0;i<n;i++){const dur=16+i*2.3;
+  g+=`<path d="${path(i,0)}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" opacity="${o}"><animate attributeName="d" dur="${dur}s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" keyTimes="0;.33;.66;1" values="${path(i,0)};${path(i,2.1)};${path(i,4.2)};${path(i,0)}"/></path>`}
+ el.innerHTML=`<svg class="wv" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`;
+}
+document.querySelectorAll('.wv[data-k]').forEach(wave);
 document.getElementById('mq').innerHTML='<span>Move further</span><span>Made in India</span><span>Free shipping over ₹1,999</span><span>Easy 15-day exchange</span><span>Wholesale open</span>'.repeat(4);
 const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>30),{passive:true});
 document.getElementById('burger').onclick=()=>document.getElementById('menu').classList.toggle('open');
