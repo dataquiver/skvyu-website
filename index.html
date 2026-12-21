@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKVYU — Move further</title>
+<meta name="description" content="SKVYU is footwear designed and made in India. Sneakers, casuals and leather in red, black and white.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Montserrat";src:url("assets/montserrat.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root{--red:#c8102e;--red-d:#9d0b23;--ink:#14110f;--soft:#f6f3f1;--line:#e9e4e1;--mut:#6d6560;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Montserrat",system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+.eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;font-weight:700;color:var(--red);display:flex;align-items:center;gap:.8rem}
+.eyebrow::before{content:"";width:34px;height:2px;background:currentColor}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.02}
+h2{font-size:clamp(2rem,4.6vw,3.6rem)}
+.lead{color:var(--mut);line-height:1.7;max-width:54ch;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:.7rem;padding:1.05rem 1.9rem;font-weight:700;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;transition:.35s var(--ease)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--ink)}
+.btn-line{border:1.5px solid var(--ink)}.btn-line:hover{background:var(--ink);color:#fff}
+.btn svg{width:16px;height:16px;transition:.35s var(--ease)}.btn:hover svg{transform:translateX(5px)}
+
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.4s var(--ease)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;transition:.4s var(--ease)}
+nav.stuck{background:rgba(255,255,255,.93);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+nav.stuck .wrap{height:64px}
+.logo img{height:19px;width:auto}
+.menu{display:flex;gap:2.4rem;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.menu a{position:relative;padding:.4rem 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--red);transition:.35s var(--ease)}
+.menu a:hover::after{width:100%}
+.nav-r{display:flex;align-items:center;gap:1.4rem}
+.cart{position:relative;width:26px;height:26px}
+.cart b{position:absolute;top:-8px;right:-10px;background:var(--red);color:#fff;font-size:.62rem;width:18px;height:18px;border-radius:50%;display:grid;place-items:center}
+.burger{display:none;width:30px;height:20px;position:relative}
+.burger i{position:absolute;left:0;right:0;height:2px;background:var(--ink)}
+.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:9px}.burger i:nth-child(3){top:18px}
+
+/* hero */
+.hero{min-height:100svh;display:grid;align-items:center;padding:116px 0 70px;position:relative;overflow:hidden;background:linear-gradient(100deg,#fff 0,#fff 42%,#fbe9ec 100%)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.8rem,7.2vw,6.2rem);margin:1.4rem 0 1.5rem}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span>i{display:block;font-style:normal;transform:translateY(105%);animation:up 1s var(--ease) forwards}
+.hero h1 span:nth-child(2)>i{animation-delay:.12s}
+@keyframes up{to{transform:none}}
+.hero .lead,.cta,.stats{animation:fade 1s .5s both}
+.cta{display:flex;gap:1rem;margin-top:2.2rem;flex-wrap:wrap;animation-delay:.65s}
+.stats{display:flex;gap:2.8rem;margin-top:3rem;animation-delay:.8s}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.stats b{display:block;font-size:1.8rem;font-weight:800}
+.stats small{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.hero-img{position:relative;aspect-ratio:1/1.05;overflow:hidden;clip-path:polygon(9% 0,100% 0,100% 100%,0 100%);animation:fade 1.2s .2s both;background:#eee}
+.hero-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.4s var(--ease)}
+.hero-img:hover img{transform:scale(1.15)}
+.badge{position:absolute;right:7%;top:6%;width:92px;height:92px;background:var(--red);display:grid;place-items:center;clip-path:polygon(14% 0,100% 0,86% 100%,0 100%)}
+.badge img{width:56px;height:auto;transform:none!important}
+.chip{position:absolute;background:#fff;box-shadow:0 18px 40px -14px rgba(20,17,15,.35);padding:.85rem 1.15rem;font-size:.7rem;font-weight:700;letter-spacing:.08em;display:flex;gap:.6rem;align-items:center;z-index:2;animation:float 7s ease-in-out infinite}
+.chip i{width:8px;height:8px;background:var(--red);border-radius:50%}
+.chip.a{left:-3%;bottom:16%}
+@keyframes float{50%{translate:0 -12px}}
+.hero-wrap{position:relative}
+.scroll{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.scroll::after{content:"";width:1px;height:36px;background:linear-gradient(var(--red),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.marq{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:1.1rem 0}
+.marq div{display:inline-flex;gap:3rem;animation:mq 32s linear infinite;font-weight:800;font-size:1rem;letter-spacing:.2em;text-transform:uppercase}
+.marq span::after{content:"/";margin-left:3rem;opacity:.5}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:clamp(70px,9vw,130px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:3rem;flex-wrap:wrap}
+.sec-head h2{margin-top:1rem}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap}
+.tabs button{padding:.7rem 1.3rem;border:1.5px solid var(--line);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:.3s}
+.tabs button.on,.tabs button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.card{background:var(--soft);position:relative;transition:.5s var(--ease);opacity:0;transform:translateY(40px)}
+.card.in{opacity:1;transform:none}
+.card:hover{box-shadow:0 40px 70px -34px rgba(20,17,15,.45);transform:translateY(-6px)}
+.card .tag{position:absolute;left:1rem;top:1rem;background:var(--red);color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.18em;padding:.45rem .7rem;text-transform:uppercase;z-index:2}
+.card .fav{position:absolute;right:1rem;top:1rem;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:2;transition:.3s}
+.card .fav:hover,.card .fav.on{background:var(--red)}
+.card .fav svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:2}
+.card .fav:hover svg,.card .fav.on svg{stroke:#fff;fill:#fff}
+.ph{aspect-ratio:4/4.6;overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.card:hover .ph img{transform:scale(1.07)}
+.ph .mk{position:absolute;left:1rem;bottom:1rem;width:54px;height:54px;background:var(--ink);display:grid;place-items:center;clip-path:polygon(14% 0,100% 0,86% 100%,0 100%)}
+.ph .mk img{width:34px;height:auto;transform:none!important}
+.info{padding:1.3rem 1.4rem 1.4rem;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
+.info h3{font-size:1.15rem}
+.info p{font-size:.78rem;color:var(--mut);margin-top:.4rem;font-weight:500}
+.price{text-align:right}
+.price b{font-size:1.25rem;font-weight:800;display:block}
+.price s{font-size:.78rem;color:var(--mut)}
+.add{display:block;width:100%;background:var(--ink);color:#fff;padding:1rem;font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;transition:.35s}
+.add:hover{background:var(--red)}
+.note{margin-top:1.6rem;font-size:.78rem;color:var(--mut);font-weight:500}
+
+/* brand band */
+.band{background:linear-gradient(115deg,#0d0b0a 0,#1b1513 55%,var(--red-d) 100%);color:#fff;position:relative;overflow:hidden;padding:clamp(80px,10vw,140px) 0}
+.band::after{content:"";position:absolute;right:-6%;top:-20%;width:44vw;height:150%;background:var(--red);opacity:.28;transform:skewX(-16deg)}
+.band .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+.band .lockup{width:min(520px,100%)}
+.band .tg{letter-spacing:.5em;font-size:.8rem;text-transform:uppercase;margin-top:1.4rem;color:#d9cfca;font-weight:500}
+.band p{color:#cfc5c0;line-height:1.75;max-width:46ch;font-weight:500}
+.band .eyebrow{color:#ff6b80;margin-bottom:1.2rem}
+
+/* look closer */
+.look{background:var(--soft)}
+.look .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:4rem;align-items:center}
+.zoom{aspect-ratio:1/.9;overflow:hidden;position:relative;background:#ddd}
+.zoom img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease),opacity .5s,object-position .8s}
+.zoom .lab{position:absolute;left:1.2rem;bottom:1.2rem;background:#fff;padding:.6rem .9rem;font-size:.68rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;z-index:2}
+.zoom .num{position:absolute;right:1.2rem;top:.6rem;font-size:4.2rem;font-weight:900;color:#fff;opacity:.55;z-index:2;line-height:1}
+.dl{margin-top:2.2rem;display:grid}
+.dl button{display:flex;gap:1.2rem;align-items:center;text-align:left;padding:1.05rem 0;border-bottom:1px solid var(--line);font-weight:700;color:#9b918b;transition:.3s}
+.dl button span{font-size:.7rem;letter-spacing:.2em;width:2rem}
+.dl button small{margin-left:auto;font-size:.72rem;font-weight:500;max-width:24ch;text-align:right}
+.dl button.on,.dl button:hover{color:var(--ink);padding-left:.8rem}
+.dl button.on span{color:var(--red)}
+
+/* craft */
+.craft{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:center}
+.craft .pic{aspect-ratio:4/5;overflow:hidden;position:relative}
+.craft .pic img{width:100%;height:100%;object-fit:cover}
+.pts{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 2rem;margin-top:2.4rem}
+.pts div{border-top:2px solid var(--ink);padding-top:1rem}
+.pts h3{font-size:1.05rem;margin-bottom:.5rem}
+.pts p{font-size:.84rem;line-height:1.6;color:var(--mut);font-weight:500}
+
+.b2b{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.b2b::after{content:"";position:absolute;right:-8%;top:-30%;width:50vw;height:160%;background:#fff;opacity:.07;transform:skewX(-14deg)}
+.b2b .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1}
+.b2b .eyebrow{color:#fff}
+.b2b .lead{color:#ffd8de}
+.b2b ul{list-style:none;margin-top:1.8rem;display:grid;gap:.8rem;font-weight:600;font-size:.92rem}
+.b2b li::before{content:"";display:inline-block;width:10px;height:10px;background:#fff;transform:skewX(-14deg);margin-right:.9rem}
+form{background:#fff;color:var(--ink);padding:2.4rem;display:grid;gap:1rem;box-shadow:0 50px 80px -30px rgba(0,0,0,.4)}
+form h3{font-size:1.4rem;margin-bottom:.4rem}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+input,select,textarea{width:100%;padding:1rem 1.1rem;border:1.5px solid var(--line);font:inherit;font-size:.88rem;font-weight:500;background:#fff;outline:0;transition:.3s}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+form .btn{justify-content:center}
+.ok{display:none;color:var(--red);font-weight:700;font-size:.85rem}
+
+footer{background:var(--ink);color:#b7aea9;padding:80px 0 30px}
+footer .top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid #2c2523}
+footer .fl{height:22px;width:auto;margin-bottom:1.4rem}
+footer h4{color:#fff;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:1.2rem}
+footer li{list-style:none;margin:.7rem 0;font-size:.88rem}
+footer li a:hover{color:#fff}
+footer .bot{display:flex;justify-content:space-between;padding-top:1.6rem;font-size:.75rem;flex-wrap:wrap;gap:1rem}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:1rem 1.6rem;font-size:.8rem;font-weight:700;z-index:99;transition:.5s var(--ease);border-left:4px solid var(--red)}
+.toast.on{transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(36px);transition:1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+ .menu{position:fixed;inset:0 0 0 auto;width:min(80vw,340px);background:#fff;flex-direction:column;padding:110px 2rem;gap:1.6rem;transform:translateX(100%);transition:.5s var(--ease);font-size:.9rem;visibility:hidden}
+ .menu.open{transform:none;visibility:visible;box-shadow:-30px 0 60px rgba(0,0,0,.15)}
+ .burger{display:block;z-index:60}
+ .hero .wrap,.look .wrap,.craft,.b2b .wrap,.band .wrap{grid-template-columns:1fr}
+ .hero{padding-top:100px}
+ .hero-img{order:-1;max-width:560px;margin:0 auto;width:100%;aspect-ratio:1/.9}
+ .grid{grid-template-columns:1fr 1fr}
+ footer .top{grid-template-columns:1fr 1fr}
+ .scroll{display:none}
+}
+@media(max-width:620px){
+ .grid{grid-template-columns:1fr}
+ .stats{gap:1.4rem}.stats b{font-size:1.4rem}
+ form .row,.pts{grid-template-columns:1fr}
+ .chip{display:none}
+ .dl button small{display:none}
+ footer .top{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.card{opacity:1;transform:none}.hero h1 span>i{transform:none}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+ <a class="logo" href="#top" aria-label="SKVYU home"><img src="assets/logo.svg" alt="SKVYU"></a>
+ <div class="menu" id="menu"><a href="#collection">Collection</a><a href="#brand">Brand</a><a href="#detail">Details</a><a href="#craft">Craft</a><a href="#wholesale">Wholesale</a></div>
+ <div class="nav-r">
+  <a class="cart" href="#collection" aria-label="Bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="cartN">0</b></a>
+  <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+ </div>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <div class="eyebrow">New season 2027</div>
+   <h1><span><i>Move</i></span><span><i><em>further.</em></i></span></h1>
+   <p class="lead">Sneakers, casuals and leather, designed with a sharp eye and made in India.</p>
+   <div class="cta">
+    <a class="btn btn-red" href="#collection">Shop the collection <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    <a class="btn btn-line" href="#wholesale">Wholesale</a>
+   </div>
+   <div class="stats">
+    <div><b data-n="5">0</b><small>Styles</small></div>
+    <div><b data-n="24">0</b><small>Sizes &amp; widths</small></div>
+    <div><b data-n="100" data-s="%">0</b><small>Made in India</small></div>
+   </div>
+  </div>
+  <div class="hero-wrap">
+   <div class="hero-img" id="heroImg"><img src="assets/photos/boat.jpg" alt="Tan leather boat shoes on a dark background" style="object-position:50% 62%"><div class="badge"><img src="assets/mark-white.svg" alt="SKVYU"></div></div>
+   <div class="chip a"><i></i>From ₹1,499</div>
+  </div>
+ </div>
+ <div class="scroll">Scroll</div>
+</header>
+
+<div class="marq"><div id="mq"></div></div>
+
+<section id="collection">
+ <div class="wrap">
+  <div class="sec-head rv">
+   <div><div class="eyebrow">The collection</div><h2>Five ways to<br>step out.</h2></div>
+   <div class="tabs" id="filters"><button class="on" data-f="all">All</button><button data-f="Sneakers">Sneakers</button><button data-f="Casual">Casual</button><button data-f="Formal">Formal</button></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Prices are indicative. Final MRP and sizes to be confirmed with the factory.</p>
+ </div>
+</section>
+
+<section class="band" id="brand">
+ <div class="wrap">
+  <div class="rv"><img class="lockup" src="assets/lockup-white.svg" alt="SKVYU"><div class="tg">Move further</div></div>
+  <div class="rv"><div class="eyebrow">The brand</div><h2 style="margin-bottom:1.4rem">One mark.<br>Every step.</h2><p>The S-stroke and the red slash say speed. They sit on a tongue label, a heel tab, a box and a tag in the same way.</p></div>
+ </div>
+</section>
+
+<section class="look" id="detail">
+ <div class="wrap">
+  <div class="zoom rv" id="zoom"><img id="zimg" src="assets/photos/leather.jpg" alt=""><span class="lab" id="zlab">Perforated leather</span><span class="num" id="znum">01</span></div>
+  <div class="rv">
+   <div class="eyebrow">In detail</div>
+   <h2 style="margin:1rem 0 1.4rem">Look closer.</h2>
+   <p class="lead">Leather, stitching, laces and soles. Pick a detail to zoom in.</p>
+   <div class="dl" id="dl"></div>
+  </div>
+ </div>
+</section>
+
+<section id="craft">
+ <div class="wrap craft">
+  <div class="pic rv"><img src="assets/photos/craft.jpg" alt="Craftsperson drilling a shoe on a workshop machine"></div>
+  <div class="rv">
+   <div class="eyebrow">Craft</div>
+   <h2 style="margin:1rem 0 1.4rem">Made properly,<br>start to finish.</h2>
+   <p class="lead">We run our own factory floor, so what we design is what you wear.</p>
+   <div class="pts">
+    <div><h3>Real leather</h3><p>Soft, breathable uppers, cut and stitched in-house.</p></div>
+    <div><h3>Light soles</h3><p>Cushioned midsoles with grip built for Indian roads.</p></div>
+    <div><h3>Batch tested</h3><p>Flex and bond strength checked before shipping.</p></div>
+    <div><h3>Boxed to gift</h3><p>Red and black packaging designed with the shoe.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="b2b" id="wholesale">
+ <div class="wrap">
+  <div class="rv">
+   <div class="eyebrow">Wholesale &amp; retail partners</div>
+   <h2 style="margin:1rem 0 1.4rem">Stock SKVYU<br>in your store.</h2>
+   <p class="lead">Direct from the factory, with size runs and fast reorders.</p>
+   <ul><li>Factory-direct pricing, GST invoicing</li><li>Size-run assortments for every style</li><li>Branded boxes and display support</li></ul>
+  </div>
+  <form id="enq" class="rv">
+   <h3>Request the trade catalogue</h3>
+   <div class="row"><input required placeholder="Your name"><input required placeholder="Business name"></div>
+   <div class="row"><input required type="tel" placeholder="Phone / WhatsApp"><select><option>Retailer</option><option>Wholesaler</option><option>Distributor</option><option>Online seller</option></select></div>
+   <textarea rows="3" placeholder="Styles and quantities you need"></textarea>
+   <button class="btn btn-red" type="submit">Send enquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+   <div class="ok" id="ok">Thank you. We'll reach out within one working day.</div>
+  </form>
+ </div>
+</section>
+
+<footer><div class="wrap">
+ <div class="top">
+  <div><img class="fl" src="assets/logo-white.svg" alt="SKVYU"><p style="max-width:34ch;line-height:1.7;font-size:.88rem">Move further. Footwear designed and made in India.</p></div>
+  <div><h4>Shop</h4><ul><li><a href="#collection">Sneakers</a></li><li><a href="#collection">Casual</a></li><li><a href="#collection">Formal</a></li></ul></div>
+  <div><h4>Company</h4><ul><li><a href="#brand">Brand</a></li><li><a href="#craft">Craft</a></li><li><a href="#wholesale">Wholesale</a></li></ul></div>
+  <div><h4>Follow</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">WhatsApp</a></li></ul></div>
+ </div>
+ <div class="bot"><span>© 2027 SKVYU</span><span>Concept website by DataQuiver. Photos: Pexels (free licence), stand-ins for the factory's own shoes.</span></div>
+</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const rs=n=>'₹'+n.toLocaleString('en-IN');
+const P=[
+ {name:'Marina',cat:'Casual',price:1999,was:0,tag:'Bestseller',desc:'Tan boat shoe, hand-stitched',img:'boat',pos:'50% 62%'},
+ {name:'Origin',cat:'Formal',price:3499,was:3999,tag:'',desc:'Perforated brown leather derby',img:'leather',pos:'50% 55%'},
+ {name:'Velo',cat:'Formal',price:4499,was:4999,tag:'Limited',desc:'Polished brown oxford',img:'oxford',pos:'50% 50%'},
+ {name:'Noir',cat:'Formal',price:2999,was:0,tag:'',desc:'Black dress shoe, slim last',img:'noir',pos:'50% 42%'},
+ {name:'Nova',cat:'Sneakers',price:1499,was:0,tag:'New',desc:'Light everyday sneaker',img:'street',pos:'55% 50%'}
+];
+const grid=document.getElementById('grid');
+P.forEach((p,i)=>{
+ const el=document.createElement('article');el.className='card';el.dataset.cat=p.cat;
+ el.innerHTML=`${p.tag?`<span class="tag">${p.tag}</span>`:''}<button class="fav" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11Z"/></svg></button>
+ <div class="ph"><img loading="lazy" src="assets/photos/${p.img}.jpg" alt="${p.name} — ${p.desc}" style="object-position:${p.pos}"><div class="mk"><img src="assets/mark-white.svg" alt=""></div></div>
+ <div class="info"><div><h3>${p.name}</h3><p>${p.desc}</p></div><div class="price"><b>${rs(p.price)}</b>${p.was?`<s>${rs(p.was)}</s>`:''}</div></div>
+ <button class="add">Add to bag</button>`;
+ el.style.transitionDelay=(i%3)*.08+'s';grid.appendChild(el);io.observe(el);
+ el.querySelector('.fav').onclick=e=>e.currentTarget.classList.toggle('on');
+ el.querySelector('.add').onclick=()=>cart(p);
+});
+let n=0;const toast=document.getElementById('toast');
+function cart(p){n++;document.getElementById('cartN').textContent=n;toast.textContent=p.name+' added to your bag';toast.classList.add('on');clearTimeout(cart.t);cart.t=setTimeout(()=>toast.classList.remove('on'),2200)}
+document.getElementById('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ document.querySelectorAll('.card').forEach(c=>c.style.display=(b.dataset.f==='all'||c.dataset.cat===b.dataset.f)?'':'none')};
+
+/* detail zoom */
+const D=[['leather','Perforated leather','Breathable, hand-finished uppers','50% 58%',2.3],['boat','Hand stitching','Every seam sewn in-house','52% 40%',2.2],['oxford','Polished finish','Deep colour that wears in well','58% 45%',2.1],['noir','Laces & collar','Clean lines, secure fit','50% 35%',1.9]];
+const dl=document.getElementById('dl'),zimg=document.getElementById('zimg'),zlab=document.getElementById('zlab'),znum=document.getElementById('znum');
+dl.innerHTML=D.map((d,i)=>`<button class="${i?'':'on'}" data-i="${i}"><span>0${i+1}</span>${d[1]}<small>${d[2]}</small></button>`).join('');
+function show(i){const d=D[i];dl.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k==i));zimg.style.opacity=0;
+ setTimeout(()=>{zimg.src=`assets/photos/${d[0]}.jpg`;zimg.style.objectPosition=d[3];zimg.style.transformOrigin=d[3];zimg.style.transform=`scale(${d[4]})`;zlab.textContent=d[1];znum.textContent='0'+(i+1);zimg.style.opacity=1},300)}
+zimg.style.objectPosition=D[0][3];zimg.style.transformOrigin=D[0][3];zimg.style.transform=`scale(${D[0][4]})`;
+let cur=0,auto=setInterval(()=>{cur=(cur+1)%D.length;show(cur)},4500);
+dl.onclick=e=>{const b=e.target.closest('button');if(!b)return;clearInterval(auto);cur=+b.dataset.i;show(cur)};
+
+document.getElementById('mq').innerHTML='<span>Move further</span><span>Made in India</span><span>Free shipping over ₹1,999</span><span>Easy 15-day exchange</span><span>Wholesale open</span>'.repeat(4);
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>30),{passive:true});
+document.getElementById('burger').onclick=()=>document.getElementById('menu').classList.toggle('open');
+document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>document.getElementById('menu').classList.remove('open'));
+document.getElementById('enq').onsubmit=e=>{e.preventDefault();document.getElementById('ok').style.display='block';e.target.reset()};
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=+e.target.dataset.n,s=e.target.dataset.s||'',st=performance.now();const f=now=>{const p=Math.min(1,(now-st)/1400);e.target.textContent=Math.round(t*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);cio.unobserve(e.target)}}));
+document.querySelectorAll('[data-n]').forEach(el=>cio.observe(el));
+</script>
+</body>
+</html>
